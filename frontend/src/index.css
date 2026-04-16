@@ -1,0 +1,192 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  color: #14261d;
+  background:
+    radial-gradient(circle at 12% 14%, rgba(253, 224, 71, 0.22), transparent 20%),
+    radial-gradient(circle at 88% 12%, rgba(110, 231, 183, 0.18), transparent 22%),
+    radial-gradient(circle at 76% 72%, rgba(59, 130, 246, 0.08), transparent 24%),
+    linear-gradient(135deg, #f9fff4 0%, #f0f8ef 42%, #eef6f7 100%);
+  font-family: 'Manrope', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  color: #14261d;
+  background: transparent;
+  position: relative;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.28) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.22) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(circle at center, black 45%, transparent 100%);
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: -2;
+  animation: gridDrift 24s linear infinite;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: auto -8% -18% auto;
+  width: 420px;
+  height: 420px;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.08) 58%, transparent 72%);
+  filter: blur(28px);
+  pointer-events: none;
+  z-index: -1;
+  animation: bloomFloat 14s ease-in-out infinite alternate;
+}
+
+.font-display {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    0 14px 50px rgba(20, 38, 29, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.hero-orb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(18px);
+  opacity: 0.75;
+  pointer-events: none;
+  animation: orbFloat 10s ease-in-out infinite;
+}
+
+.bg-aurora {
+  position: absolute;
+  inset: -12% -8% auto -8%;
+  height: 520px;
+  background:
+    radial-gradient(circle at 18% 26%, rgba(251, 191, 36, 0.22), transparent 24%),
+    radial-gradient(circle at 78% 22%, rgba(16, 185, 129, 0.18), transparent 28%),
+    radial-gradient(circle at 56% 74%, rgba(59, 130, 246, 0.12), transparent 20%);
+  filter: blur(18px);
+  opacity: 0.9;
+  pointer-events: none;
+  animation: auroraShift 16s ease-in-out infinite alternate;
+}
+
+.hero-sheen {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(120deg, transparent 18%, rgba(255, 255, 255, 0.16) 34%, transparent 48%),
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.14), transparent 40%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: sheenMove 9s ease-in-out infinite;
+}
+
+.product-card-3d {
+  transform-style: preserve-3d;
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease,
+    border-color 220ms ease;
+}
+
+.product-card-3d:hover {
+  transform: translateY(-8px) rotateX(4deg) rotateY(-4deg);
+}
+
+.product-image-tilt {
+  transform: translateZ(24px);
+}
+
+.float-in {
+  animation: floatIn 520ms ease both;
+}
+
+@keyframes floatIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes auroraShift {
+  0% {
+    transform: translate3d(-2%, 0, 0) scale(1);
+  }
+
+  100% {
+    transform: translate3d(2%, 3%, 0) scale(1.06);
+  }
+}
+
+@keyframes orbFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(0, -16px, 0);
+  }
+}
+
+@keyframes bloomFloat {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  100% {
+    transform: translate3d(-24px, -18px, 0) scale(1.08);
+  }
+}
+
+@keyframes gridDrift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(12px, 12px, 0);
+  }
+}
+
+@keyframes sheenMove {
+  0%,
+  100% {
+    transform: translateX(-6%) translateY(0);
+    opacity: 0.75;
+  }
+
+  50% {
+    transform: translateX(6%) translateY(-2%);
+    opacity: 1;
+  }
+}
